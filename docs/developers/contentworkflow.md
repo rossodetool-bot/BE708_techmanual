@@ -19,7 +19,7 @@ CSV files and exported to one Qualtrics-hosted file: `healthplan.json`.
 2. Change the cost values.
 3. Keep PlanType, QID, and ChoiceID identifiers unchanged unless the corresponding Qualtrics questions have changed.
 4. Save as CSV UTF-8.
-5. Run the R conversion script.
+5. Run the [R conversion script](/developers/appendix/conversionscript.md).
 6. Upload the regenerated `healthplan.json` to the Qualtrics Files Library.
 7. Update the file URL in the preload question if it changed.
 8. Test a fresh response.
