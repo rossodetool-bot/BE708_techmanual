@@ -23,8 +23,8 @@ Each block adds benefit adjustments to the preceding total.
 | Block | Calculation |
 |---|---|
 | 1 — Medical benefits | Base plan cost + visible medical benefit adjustments + applicable slider adjustment |
-| 2 — Prescription benefits | Block 1 total + visible prescription benefit adjustments |
-| 3 — Additional benefits | Block 2 total + visible additional-benefit adjustments |
+| 2 — Prescription drug benefits| Block 1 total + visible prescription benefit adjustments |
+| 3 — Optional benefits | Block 2 total + visible additional-benefit adjustments |
 
 The displayed totals are cumulative. 
 
@@ -53,14 +53,6 @@ For example:
 
 This is the employee's monthly contribution.
 
-## Rounding
-
-- Blocks 1 and 2 retain annual costs to two decimal places.
-- Block 3 currently rounds the final annual cost to the nearest whole dollar.
-- Employee monthly contributions are rounded to two decimal places.
-- Summary displays format monetary amounts with two decimal places.
-
-
 ## Compensation Consequences
 
 The final annual plan cost determines the compensation message shown to participants.
@@ -77,20 +69,6 @@ Administrators maintain these boundaries and messages in `outcomes.csv`.
 The implementation uses an inclusive lower boundary and an exclusive upper boundary. Blank boundaries represent no lower or upper limit.
 
 The bands must cover all possible final costs without gaps or overlaps.
-
-## Learning Purpose
-
-The model makes the relationship between benefit generosity and compensation resources visible.
-
-Participants should consider:
-
-- Which benefits employees value most
-- How premiums and out-of-pocket costs distribute financial burden
-- Whether additional coverage justifies its cost
-- How plan spending affects other compensation
-- How to explain and defend the final recommendation to HR
-
-A lower-cost plan is not automatically the best plan. The exercise emphasizes priorities, tradeoffs, and a defensible recommendation.
 
 ## Updating the Model
 
