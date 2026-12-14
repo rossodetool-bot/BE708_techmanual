@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Employer-Sponsored Health Insurance Simulation Technical Documentation</title>
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Be 708 simulation documentation for faculty and administrators."
+  >
+
+  <link rel="icon" href="./favicon.png">
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css"
+  >
+
+  <style>
+    :root {
+      --theme-color: #00274c;
+    }
+
+    .cover {
+      background: #d5dee9 !important;
+    }
+
+    .app-name img {
+      max-width: 140px;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">Loading documentation…</div>
+
+  <script>
+    window.$docsify = {
+      name: "BE 708 Technical Documentation",
+      //*logo: "./migslogo.png",**/
+
+      homepage: "markdown.md",
+      coverpage: "_coverpage.md",
+
+      loadSidebar: "_sidebar.md",
+      loadNavbar: "_navbar.md",
+
+      mergeNavbar: true,
+      relativePath: false,
+      auto2top: true,
+      subMaxLevel: 2,
+
+      search: {
+        placeholder: "Search documentation",
+        noData: "No results found."
+      },
+
+      pagination: {
+        previousText: "Previous",
+        nextText: "Next",
+        crossChapter: true
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+<script src="https://kit.fontawesome.com/ca74324571.js" crossorigin="anonymous"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+</body>
+</html>
