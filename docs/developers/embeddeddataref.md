@@ -25,17 +25,3 @@ Define these fields once, at the top of Survey Flow.
 | `__js_block3permonth` | `0` | Final employee monthly contribution shown in the summary. |
 | `__js_DevelopmentMode` | `0` | Indicates whether development mode is enabled: `1` = enabled, `0` = disabled. |
 | `__js_HealthPlanConfigVersion` | Blank | Records the version of `healthplan.json` loaded for the response. Useful for troubleshooting and auditing. |
-
-## Calculation Rules
-
-Each block starts from the preceding cumulative total:
-
-- **Block 1:** Selected plan base cost + visible medical benefit adjustments
-- **Block 2:** Block 1 total + visible prescription adjustments
-- **Block 3:** Block 2 total + visible additional-benefit adjustments
-
-Employee monthly contribution is calculated using the settings in `healthplan.json`:
-
-**Annual total × employee contribution rate ÷ months per year**
-
-Do not add the three block totals together; each already includes the preceding block.
