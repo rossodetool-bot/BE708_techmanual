@@ -23,7 +23,7 @@ The simulation has three sections.
 |---|---|
 | Medical benefit design | Plan type, deductibles, copayments, coinsurance, and other applicable medical features |
 | Prescription drug benefits | Coverage and copayments across prescription tiers |
-| Additional benefits | Options such as IVF, GLP-1 coverage, Dental, and Vision |
+| Optional benefits | Options such as IVF, GLP-1 coverage, Dental, and Vision |
 
 You will first select a plan type:
 
@@ -36,10 +36,6 @@ The questions shown in later sections depend on that selection. Not every plan h
 ## How Costs Work
 
 Your selections build a cumulative annual plan cost per employee.
-
-- Block 1 establishes the medical plan cost.
-- Block 2 adds prescription benefit adjustments.
-- Block 3 adds additional-benefit adjustments.
 
 The top and bottom of each benefit page display:
 
@@ -68,7 +64,7 @@ You may change selections on the current page before continuing.
 
 Each section builds on the cost saved from the preceding section.
 
-If you want to change your plan type or an earlier section after advancing, restart the simulation. Do not assume that changing an earlier answer will automatically rebuild every later total.
+If you want to change your plan type or an earlier section after advancing, restart the simulation. 
 
 ## Final Plan Summary
 
