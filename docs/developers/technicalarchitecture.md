@@ -27,31 +27,17 @@ The current implementation uses question-level JavaScript and a configuration-pr
 
 The conversion script combines these sources into `healthplan.json`.
 
-## Configuration Structure
-
-| JSON property | Purpose |
-|---|---|
-| `version` | Identifies the configuration version |
-| `generatedAt` | Records when the file was generated |
-| `settings` | Contains development mode, employee contribution rate, and months per year |
-| `plansByChoiceID` | Maps plan-selection IDs to names and base annual costs |
-| `benefitsByQID` | Maps benefit questions and choices to annual cost adjustments |
-| `slidersByQID` | Defines applicable slider inputs, default values, and cost multipliers |
-| `outcomes` | Defines compensation cost bands and final messages |
-
-
 ## Survey Sequence
 
 The simulation follows this structure:
 
 1. Configuration preload
 2. Plan-type selection
-3. Block 1: Medical benefit design
-4. Block 2: Prescription benefit design
-5. Block 3: Additional benefits
+3. Medical benefit design
+4. Prescription benefit design
+5. Additional benefits
 6. Final plan summary and compensation outcome
-7. [HR justification or reflection, if included]
-8. End of Survey
+7. End of Survey
 
 Page breaks separate plan selection, the three calculation blocks, and the final summary.
 
@@ -71,54 +57,6 @@ If loading fails, the question displays an error and keeps Next hidden.
 
 The configuration URL is maintained in this preload question's JavaScript.
 
-## Plan Selection
-
-The plan-type question stores the selected plan ID in:
-
-`__js_plan_type`
-
-The calculator uses that ID to retrieve the matching base annual cost from `plansByChoiceID`.
-
-The current mapping is:
-
-| Plan ID | Plan |
-|---|---|
-| `1` | PPO |
-| `2` | HMO |
-| `4` | HDHP |
-
-These are the configured internal choice IDs. They should not be assumed to match displayed order or recode values after question edits.
-
-## Block Calculators
-
-Each block has one calculator attached to a question that always appears on its page.
-
-| Block | Starting amount | Added adjustments | Saved total |
-|---|---|---|---|
-| 1 | Selected plan's base annual cost | Visible medical questions and applicable slider | `__js_block1Total` |
-| 2 | Saved Block 1 total | Visible prescription questions | `__js_block2Total` |
-| 3 | Saved Block 2 total | Visible additional-benefit questions | `__js_block3Total` |
-
-The calculators recalculate from their starting amount rather than repeatedly adding selection changes.
-
-They update all matching top and bottom display spans and save the current results in embedded data.
-
-Only questions currently present and visible contribute to the calculation. Hidden questions do not contribute costs.
-
-## Live Cost Displays
-
-The calculators update these HTML classes:
-
-| Block | Annual total | Employee monthly contribution |
-|---|---|---|
-| 1 | `.block1Total` | `.block1permonth` |
-| 2 | `.block2Total` | `.block2permonth` |
-| 3 | `.block3Total` | `.block3permonth` |
-
-`.planBaseTotal` displays the selected plan's base annual cost.
-
-Live spans update within the current page. Embedded-data piped text is resolved when a page loads, so saved totals should be displayed on a subsequent page.
-
 ## Final Summary and Compensation Outcome
 
 The final summary uses:
@@ -131,20 +69,6 @@ The final summary uses:
 The compensation script reads `__js_block3Total` and selects the matching record from `outcomes`.
 
 Each possible final cost must match exactly one outcome. Gaps, overlaps, invalid boundaries, or missing messages produce an error.
-
-## Saved Data Versus Browser Cache
-
-Qualtrics stores the authoritative response record:
-
-- Plan selection
-- Benefit answers
-- Cumulative annual costs
-- Employee monthly contributions
-- Configuration version
-
-Browser `sessionStorage` stores the configuration temporarily. It is not a substitute for saved survey responses.
-
-Because there is no global fallback loader, resuming after browser storage is cleared can leave a later calculator without configuration. If resume is offered, test it explicitly and provide a configuration-reload mechanism.
 
 ## Development Mode
 
